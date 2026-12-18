@@ -43,7 +43,7 @@ document.getElementById('orderForm').addEventListener('submit',e=>{
  const text=`Дархост аз сайти Оби Нур%0AНом: ${encodeURIComponent(d.get('name'))}%0AТелефон: ${encodeURIComponent(d.get('phone'))}%0AМиқдор: ${encodeURIComponent(d.get('qty'))}%0AСуроға: ${encodeURIComponent(d.get('address'))}%0AОшёна: ${encodeURIComponent(d.get('floor'))}%0AХона: ${encodeURIComponent(d.get('apt'))}%0AПаём: ${encodeURIComponent(d.get('message')||'—')}`;
  const companyWhatsApp='';
  const notice=document.getElementById('formNotice');
- const WORKER_URL='https://obinur-orders.safarovkhalid12.workers.dev/'; // Баъди сохтани Worker, пайванди онро дар ин ҷо гузоред
+ const WORKER_URL = 'https://obinur-orders.obinur.workers.dev'; // Баъди сохтани Worker, пайванди онро дар ин ҷо гузоред
  if(WORKER_URL){
   notice.textContent=T('Фиристода истодааст...');
   fetch(WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(d))}).then(r=>{if(!r.ok)throw 0;notice.textContent='';showReceipt(d);e.target.reset();}).catch(()=>{notice.textContent=T('Хатогӣ шуд. Лутфан занг занед: +992 91 823 1313');});
